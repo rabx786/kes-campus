@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base-950 text-slate-100 font-body antialiased;
+  background-color: #04070f;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(251, 191, 36, 0.05), transparent);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .glass {
+    @apply bg-base-800/70 backdrop-blur-xl border border-cyan-400/15;
+  }
+  .glass-strong {
+    @apply bg-base-800/90 backdrop-blur-2xl border border-cyan-400/25;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-cyan-400 px-5 py-2.5 font-display text-sm font-bold uppercase tracking-wider text-base-950 transition hover:shadow-neon-cyan hover:brightness-110 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/30 bg-cyan-400/5 px-5 py-2.5 font-display text-sm font-bold uppercase tracking-wider text-cyan-300 transition hover:bg-cyan-400/15 hover:border-cyan-400/50 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2 font-display text-xs font-bold uppercase tracking-wider text-red-300 transition hover:bg-red-500/25 active:scale-95;
+  }
+  .input {
+    @apply w-full rounded-xl border border-cyan-400/20 bg-base-900/80 px-4 py-2.5 text-slate-100 placeholder-slate-500 outline-none transition focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-400/20;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060b18;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.3);
+  border-radius: 8px;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hero-logo-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(70vw, 18rem);
+  aspect-ratio: 1;
+  touch-action: none;
+  perspective: 900px;
+}
+
+.hero-logo-glow {
+  position: absolute;
+  inset: 12%;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 38% 34%, rgba(251, 191, 36, 0.46), transparent 42%),
+    radial-gradient(circle at 66% 70%, rgba(101, 163, 13, 0.42), transparent 52%);
+  filter: blur(28px);
+  opacity: 0.9;
+  transform: scale(1.12);
+  z-index: -1;
+}
+
+.hero-logo-tilt {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+}
+
+.hero-logo-float {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  transform-style: preserve-3d;
+  animation: logo-float 6s ease-in-out infinite;
+}
+
+.hero-logo-image {
+  display: block;
+  height: 100%;
+  width: 100%;
+  user-select: none;
+  object-fit: contain;
+  border-radius: 9999px;
+  filter: drop-shadow(0 22px 14px rgba(0, 0, 0, 0.46)) drop-shadow(0 8px 25px rgba(251, 191, 36, 0.18));
+}
+
+.hero-logo-shine {
+  position: absolute;
+  inset: -20% 0;
+  width: 34%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  filter: blur(2px);
+  pointer-events: none;
+  transform: translateX(-220%) skewX(-18deg);
+  animation: logo-shine 6s ease-in-out infinite;
+}
+
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0) rotateZ(-1deg); }
+  50% { transform: translateY(-10px) rotateZ(1deg); }
+}
+
+@keyframes logo-shine {
+  0%, 35% { transform: translateX(-220%) skewX(-18deg); opacity: 0; }
+  48% { opacity: 1; }
+  62%, 100% { transform: translateX(420%) skewX(-18deg); opacity: 0; }
+}
+
+@media (min-width: 640px) {
+  .hero-logo-stage {
+    width: min(46vw, 22rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-logo-tilt {
+    transition: none;
+  }
+
+  .hero-logo-float,
+  .hero-logo-shine {
+    animation: none;
+  }
+}
